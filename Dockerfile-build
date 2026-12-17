@@ -25,7 +25,7 @@ RUN HOME=/ \
     # Composer
     && curl --silent --fail-early https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer \
     # Symfony CLI \
-    && curl -sS https://get.symfony.com/cli/installer | bash && chmod +x /.symfony5/bin/symfony && mv /.symfony5/bin/symfony /usr/local/bin/symfony \
+    && curl -sS https://get.symfony.com/cli/installer | bash && SF=$(ls /.symfony5/bin/symfony /.config/symfony-cli/bin/symfony 2>/dev/null | head -n1) && chmod +x "$SF" && mv "$SF" /usr/local/bin/symfony \
     # QA - Globally https://twitter.com/s_bergmann/status/999635212723212288
     && wget -O phpunit https://phar.phpunit.de/phpunit-12.1.6.phar && chmod +x phpunit && mv phpunit /usr/local/bin/phpunit \
     && wget -O php-cs-fixer-v3 https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/v3.92.3/php-cs-fixer.phar && chmod +x php-cs-fixer-v3 && mv php-cs-fixer-v3 /usr/local/bin/php-cs-fixer \
