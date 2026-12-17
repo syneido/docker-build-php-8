@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PHP_VERSION: 8.3
-      PHP_TAG: 8.3.37
-      ALPINE_VERSION: 3.23
+      PHP_TAG: 8.3.38
+      ALPINE_VERSION: 3.25
     steps:
       - name: Check Out Repo
         uses: actions/checkout@v4
@@ -30,6 +30,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ env.PHP_VERSION }}
             PHP_TAG=${{ env.PHP_TAG }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           file: ./Dockerfile-build
           push: true
           cache-from: type=registry,ref=${{ github.repository_owner }}/build-php${{ env.PHP_VERSION }}:latest
@@ -46,6 +47,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ env.PHP_VERSION }}
             PHP_TAG=${{ env.PHP_TAG }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           file: ./Dockerfile-fpm
           push: true
           cache-from: type=registry,ref=${{ github.repository_owner }}/prod-php${{ env.PHP_VERSION }}-fpm:latest
@@ -62,6 +64,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ env.PHP_VERSION }}
             PHP_TAG=${{ env.PHP_TAG }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           file: ./Dockerfile-fpm
           push: true
           cache-from: type=registry,ref=${{ github.repository_owner }}/dev-php${{ env.PHP_VERSION }}-fpm:latest
@@ -79,6 +82,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ env.PHP_VERSION }}
             PHP_TAG=${{ env.PHP_TAG }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           file: ./Dockerfile-build
           push: true
           cache-from: type=registry,ref=${{ github.repository_owner }}/build-php${{ env.PHP_VERSION }}-sqlsrv:latest
@@ -95,6 +99,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ env.PHP_VERSION }}
             PHP_TAG=${{ env.PHP_TAG }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           file: ./Dockerfile-fpm
           push: true
           cache-from: type=registry,ref=${{ github.repository_owner }}/prod-php${{ env.PHP_VERSION }}-fpm-sqlsrv:latest
@@ -111,6 +116,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ env.PHP_VERSION }}
             PHP_TAG=${{ env.PHP_TAG }}
+            ALPINE_VERSION=${{ env.ALPINE_VERSION }}
           file: ./Dockerfile-fpm
           push: true
           cache-from: type=registry,ref=${{ github.repository_owner }}/dev-php${{ env.PHP_VERSION }}-fpm-sqlsrv:latest
